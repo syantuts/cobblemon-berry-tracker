@@ -273,11 +273,11 @@ const berries = [
     },
 
     {
-        id: "jacoba",
+        id: "jaboca",
 
-        name: "Jacoba Berry",
+        name: "Jaboca Berry",
 
-        image: "images/Jacoba_Berry.png",
+        image: "images/Jaboca_Berry.png",
 
         description:
             "If holder is hit by a physical move, attacker loses 1/8 of its max HP.",
