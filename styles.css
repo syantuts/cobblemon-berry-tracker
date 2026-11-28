@@ -37,6 +37,8 @@ nav a:hover {
     display: flex;
     flex-wrap: wrap;
     gap: 20px;
+
+    justify-content: center;
 }
 
 .berry-card {
@@ -110,9 +112,6 @@ nav a:hover {
     justify-content: center;
 }
 
-.image-container:hover .tooltip {
-    visibility: visible;
-}
 
 .berry-image {
     width: 75px;
@@ -122,31 +121,36 @@ nav a:hover {
 }
 
 .tooltip {
-    visibility: hidden;
-
-    position: absolute;
-
-    top: 0;
-    left: 100%;
-
-    width: 250px;
-
-    background-color: black;
-    color: white;
-
-    padding: 10px;
-
-    border-radius: 5px;
-
-    z-index: 999;
+    display: none;
 }
-
 
 .flavor-list {
     display: grid;
     grid-template-columns: 80px auto;
     row-gap: 2px;
 }
+
+#global-tooltip {
+
+    position: fixed;
+
+    display: none;
+
+    max-width: 300px;
+
+    background-color: black;
+
+    color: white;
+
+    padding: 10px;
+
+    border-radius: 5px;
+
+    z-index: 9999;
+
+    pointer-events: none;
+}
+
 
 .percent {
     color: #FCFC54;
@@ -197,3 +201,9 @@ nav a:hover {
     color: #64ADF0;
     font-weight: bold;
 }
+
+.mutation-parent {
+    color: #FCFC54;
+    font-weight: bold;
+}
+

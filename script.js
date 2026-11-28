@@ -130,7 +130,7 @@ function renderBait(bait) {
                     ${bait.target}
                 </span>
 
-                EV
+                EV Yields
             `;
 
         case "nature":
@@ -252,9 +252,25 @@ function renderBait(bait) {
 
                 - Boost Level
 
-                <span class="stat">
+                <span class="multiplier">
                     +${bait.amount}
                 </span>
+            `;
+
+        case "mark":
+
+            return `
+                <span class="percent">
+                    ${bait.chance}%
+                </span>
+
+                - 
+
+                <span class="multiplier">
+                    +${bait.multiplier}%
+                </span>
+
+                Mark chance
             `;
 
         case "iv":
@@ -292,11 +308,34 @@ function renderBait(bait) {
 
                 Pokemon
             `;
+            case "hidden ability":
+
+    return `
+        <span class="percent">
+            ${bait.chance}%
+        </span>
+
+        - Attract
+
+        <span class="stat">
+            Hidden Ability
+        </span>
+    `;
 
         case "egggroup":
 
-            return bait.entries
-                .map(entry => `
+    if (!bait.entries)
+    {
+        console.error(
+            "EggGroup missing entries:",
+            bait
+        );
+
+        return "Invalid EggGroup data";
+    }
+
+    return bait.entries
+        .map(entry => `
             <span class="percent">
                 ${entry.chance}%
             </span>
@@ -315,7 +354,7 @@ function renderBait(bait) {
 
             Egg Group
         `)
-                .join("<br>");
+        .join("<br>");
 
         case "misc":
 
@@ -427,6 +466,105 @@ function renderBerries() {
     );
 }
 
+function setupTooltips()
+{
+    const globalTooltip =
+        document.getElementById(
+            "global-tooltip"
+        );
+
+    document
+        .querySelectorAll(
+            ".image-container"
+        )
+        .forEach(container =>
+        {
+            const tooltip =
+                container.querySelector(
+                    ".tooltip"
+                );
+
+            container.addEventListener(
+                "mouseenter",
+                () =>
+                {
+                    globalTooltip.innerHTML =
+                        tooltip.innerHTML;
+
+                    globalTooltip.style.display =
+                        "block";
+                }
+            );
+
+            container.addEventListener(
+                "mouseleave",
+                () =>
+                {
+                    globalTooltip.style.display =
+                        "none";
+                }
+            );
+
+            container.addEventListener(
+                "mousemove",
+                event =>
+                {
+                    positionTooltip(
+                        globalTooltip,
+                        event.clientX,
+                        event.clientY
+                    );
+                }
+            );
+        });
+}
+
+function positionTooltip(
+    tooltip,
+    mouseX,
+    mouseY
+)
+{
+    const padding = 15;
+
+    let left =
+        mouseX + padding;
+
+    let top =
+        mouseY + padding;
+
+    const rect =
+        tooltip.getBoundingClientRect();
+
+    if (
+        left + rect.width >
+        window.innerWidth
+    )
+    {
+        left =
+            mouseX -
+            rect.width -
+            padding;
+    }
+
+    if (
+        top + rect.height >
+        window.innerHeight
+    )
+    {
+        top =
+            mouseY -
+            rect.height -
+            padding;
+    }
+
+    tooltip.style.left =
+        left + "px";
+
+    tooltip.style.top =
+        top + "px";
+}
+
 // =====================
 // Startup
 // =====================
@@ -434,3 +572,5 @@ function renderBerries() {
 renderBerries();
 
 setupCheckboxes();
+
+setupTooltips();
