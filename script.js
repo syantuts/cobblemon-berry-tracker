@@ -384,7 +384,10 @@ function renderBait(bait) {
 // Card Renderer
 // =====================
 
-function renderBerries() {
+function renderBerries(
+    berriesToRender = berries
+)
+{
     const container =
         document.getElementById(
             "berry-container"
@@ -392,17 +395,15 @@ function renderBerries() {
 
     container.innerHTML = "";
 
-    berries.forEach(
-        berry => {
+    berriesToRender.forEach(
+        berry =>
+        {
             container.innerHTML += `
                 <div
                     class="berry-card"
                     data-flavors="${berry.flavors
-                    .map(
-                        flavor =>
-                            flavor.name
-                    )
-                    .join(" ")}"
+                        .map(flavor => flavor.name)
+                        .join(" ")}"
                     data-category="${berry.bait.category.toLowerCase()}">
 
                     <h3>
@@ -425,8 +426,8 @@ function renderBerries() {
                             <div class="flavor-list">
 
                                 ${renderFlavors(
-                        berry.flavors
-                    )}
+                                    berry.flavors
+                                )}
 
                             </div>
 
@@ -435,9 +436,11 @@ function renderBerries() {
                             </h4>
 
                             <p>
+
                                 ${renderBait(
-                        berry.bait
-                    )}
+                                    berry.bait
+                                )}
+
                             </p>
 
                         </div>
@@ -448,8 +451,7 @@ function renderBerries() {
                         ${berry.description}
                     </p>
 
-                    <label
-                        class="berry-checkbox">
+                    <label class="berry-checkbox">
 
                         <input
                             type="checkbox"
@@ -464,6 +466,10 @@ function renderBerries() {
             `;
         }
     );
+
+    setupCheckboxes();
+
+    setupTooltips();
 }
 
 function setupTooltips()

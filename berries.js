@@ -383,7 +383,7 @@ const berries = [
         bait: {
             category: "Nature",
             target: "Defense",
-            chance: 100
+            chance: 50
         }
     },
 
